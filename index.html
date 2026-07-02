@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 12: Pueblos Originarios de Guatemala - Colegio Escolaris</title>
+    <!-- Tailwind CSS para diseño moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para iconos limpios y educativos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Configuración de colores institucionales Escolaris -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        escolaris: {
+                            naranja: '#db6015',
+                            amarillo: '#f7be00',
+                            azulOscuro: '#244b5a',
+                            rojoLadrillo: '#993921',
+                            azulClaro: '#f0f8ff',
+                            grisSuave: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Deshabilitar selección de texto para emular experiencia de app */
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        /* Transición suave para las páginas del libro */
+        .slide-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Efecto de pulso suave para elementos interactivos */
+        @keyframes gentle-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .pulse-btn {
+            animation: gentle-pulse 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-[#244b5a] min-h-screen flex items-center justify-center p-2 sm:p-4 no-select font-sans">
+
+    <!-- Contenedor del Libro Digital Interactiva (16:9 optimizado e interactivo) -->
+    <div class="relative w-full max-w-5xl aspect-[16/10] sm:aspect-[16/9] bg-white rounded-3xl shadow-2xl border-4 border-[#f7be00] overflow-hidden flex flex-col justify-between">
+        
+        <!-- Encabezado Fijo del Colegio Escolaris -->
+        <header class="bg-[#244b5a] text-white px-6 py-3 flex justify-between items-center border-b-2 border-[#f7be00] z-10">
+            <div class="flex items-center gap-2">
+                <span class="bg-[#db6015] text-white text-xs font-bold px-2 py-1 rounded-full">COLEGIO ESCOLARIS</span>
+                <span class="text-xs sm:text-sm text-gray-300 hidden sm:inline">| Formación Ciudadana • 5° Primaria</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-xs bg-[#244b5a] border border-[#f7be00] text-[#f7be00] font-semibold px-3 py-1 rounded-lg">Lección 12</span>
+                <!-- Barra de progreso visual -->
+                <div class="w-24 sm:w-32 bg-gray-700 h-2 rounded-full overflow-hidden">
+                    <div id="progressBar" class="bg-[#f7be00] h-full slide-transition" style="width: 8.33%;"></div>
+                </div>
+                <span id="slideIndicator" class="text-xs font-medium text-white">Pág. 1/12</span>
+            </div>
+        </header>
+
+        <!-- Espacio de Diapositivas Activas -->
+        <main class="flex-grow relative overflow-hidden bg-[#f0f8ff] p-4 sm:p-8 flex flex-col justify-center">
+
+            <!-- ================= DIAPOSITIVA 1: PORTADA ================= -->
+            <div id="slide-1" class="slide-content slide-transition flex flex-col md:flex-row items-center justify-around gap-6 h-full">
+                <div class="text-center md:text-left max-w-md">
+                    <span class="text-[#db6015] font-bold text-sm tracking-widest uppercase">¡Bienvenidos a una gran aventura!</span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#244b5a] mt-1 leading-tight">
+                        Los Pueblos Originarios de Guatemala
+                    </h1>
+                    <p class="text-gray-600 mt-3 text-sm sm:text-base">
+                        Guatemala es un país maravilloso lleno de colores, idiomas y tradiciones únicas. ¡Abre este libro interactivo y descubramos juntos nuestra gran riqueza cultural!
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-2 justify-center md:justify-start">
+                        <span class="bg-[#244b5a] text-white text-xs font-bold px-3 py-1.5 rounded-full"><i class="fa-solid fa-graduation-cap mr-1"></i> 5° Primaria</span>
+                        <span class="bg-[#db6015] text-white text-xs font-bold px-3 py-1.5 rounded-full"><i class="fa-solid fa-book-open mr-1"></i> Formación Ciudadana</span>
+                    </div>
+                </div>
+                <!-- Ilustración representativa interactiva -->
+                <div class="relative w-48 h-48 sm:w-64 sm:h-64 bg-white rounded-full border-4 border-[#f7be00] shadow-lg flex items-center justify-center p-4">
+                    <div class="text-center">
+                        <span class="text-6xl sm:text-7xl block mb-2 pulse-btn">🇬🇹</span>
+                        <span class="font-bold text-xs sm:text-sm text-[#244b5a] block uppercase tracking-wider">¡4 Culturas en un Corazón!</span>
+                        <div class="flex gap-1 justify-center mt-1">
+                            <span class="text-xs px-2 py-0.5 bg-red-100 text-red-700 rounded-full font-bold">Maya</span>
+                            <span class="text-xs px-2 py-0.5 bg-yellow-100 text-yellow-700 rounded-full font-bold">Xinka</span>
+                            <span class="text-xs px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full font-bold">Garífuna</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= DIAPOSITIVA 2: OBJETIVOS ================= -->
+            <div id="slide-2" class="slide-content slide-transition hidden flex-col justify-center h-full max-w-4xl mx-auto">
+                <div class="text-center mb-6">
+                    <span class="bg-amber-100 text-[#db6015] font-bold text-xs px-3 py-1 rounded-full uppercase">¿Qué aprenderemos hoy?</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#244b5a] mt-1">Objetivos de Aprendizaje</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Tarjeta Objetivo 1 -->
+                    <div class="bg-white p-5 rounded-2xl border-l-4 border-[#db6015] shadow-sm hover:shadow-md transition-all">
+                        <div class="w-10 h-10 bg-orange-100 text-[#db6015] rounded-full flex items-center justify-center text-lg font-bold mb-3">1</div>
+                        <h3 class="font-bold text-[#244b5a] text-sm sm:text-base">Identificar los Pueblos</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-2">Reconocer a los pueblos Maya, Garífuna, Xinka y Ladino como los pilares de la identidad guatemalteca.</p>
+                    </div>
+                    <!-- Tarjeta Objetivo 2 -->
+                    <div class="bg-white p-5 rounded-2xl border-l-4 border-[#f7be00] shadow-sm hover:shadow-md transition-all">
+                        <div class="w-10 h-10 bg-yellow-100 text-[#f7be00] rounded-full flex items-center justify-center text-lg font-bold mb-3">2</div>
+                        <h3 class="font-bold text-[#244b5a] text-sm sm:text-base">Valorar la Diversidad</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-2">Apreciar la riqueza del arte, las lenguas originarias, las tradiciones y la cosmovisión de cada comunidad.</p>
+                    </div>
+                    <!-- Tarjeta Objetivo 3 -->
+                    <div class="bg-white p-5 rounded-2xl border-l-4 border-[#244b5a] shadow-sm hover:shadow-md transition-all">
+                        <div class="w-10 h-10 bg-blue-100 text-[#244b5a] rounded-full flex items-center justify-center text-lg font-bold mb-3">3</div>
+                        <h3 class="font-bold text-[#244b5a] text-sm sm:text-base">Convivencia de Respeto</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-2">Fomentar actitudes de respeto, empatía e igualdad para construir un país más justo para todos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= DIAPOSITIVA 3: ACTIVACIÓN DE CONOCIMIENTOS ================= -->
+            <div id="slide-3" class="slide-content slide-transition hidden flex-col justify-center h-full max-w-3xl mx-auto">
+                <div class="text-center mb-4">
+                    <span class="bg-emerald-100 text-emerald-800 font-bold text-xs px-3 py-1 rounded-full uppercase">Activación de Conocimientos</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#244b5a] mt-1">¿Qué tanto sabemos?</h2>
+                    <p class="text-xs sm:text-sm text-gray-600 mt-1">Haz clic en cada pregunta curiosa para reflexionar y descubrir la respuesta correcta.</p>
+                </div>
+                
+                <div class="space-y-3">
+                    <!-- Pregunta 1 -->
+                    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+                        <button onclick="toggleWarmUp(1)" class="w-full text-left px-5 py-3 sm:py-4 bg-[#244b5a] text-white flex justify-between items-center hover:bg-opacity-95 transition-all">
+                            <span class="font-semibold text-xs sm:text-sm flex items-center gap-2">🤔 ¿Sabías que en Guatemala se hablan más de 20 idiomas diferentes?</span>
+                            <i id="warmup-icon-1" class="fa-solid fa-chevron-down text-sm"></i>
+                        </button>
+                        <div id="warmup-ans-1" class="hidden p-4 bg-orange-50 text-gray-700 text-xs sm:text-sm border-t border-gray-100">
+                            <strong>¡Sí, es asombroso!</strong> En nuestro país se hablan exactamente 22 idiomas mayas, además del idioma xinka, el idioma garífuna y el español. ¡Toda una riqueza de palabras!
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 2 -->
+                    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+                        <button onclick="toggleWarmUp(2)" class="w-full text-left px-5 py-3 sm:py-4 bg-[#244b5a] text-white flex justify-between items-center hover:bg-opacity-95 transition-all">
+                            <span class="font-semibold text-xs sm:text-sm flex items-center gap-2">🌊 ¿Qué pueblo de Guatemala vive principalmente cerca del Mar Caribe?</span>
+                            <i id="warmup-icon-2" class="fa-solid fa-chevron-down text-sm"></i>
+                        </button>
+                        <div id="warmup-ans-2" class="hidden p-4 bg-orange-50 text-gray-700 text-xs sm:text-sm border-t border-gray-100">
+                            <strong>¡Es el pueblo Garífuna!</strong> Viven mayoritariamente en Izabal (Livingston). Llegaron a las costas de Centroamérica hace más de 200 años, trayendo ritmos alegres, danzas y una deliciosa gastronomía basada en el coco y el plátano.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= DIAPOSITIVA 4: PALABRAS CLAVE ================= -->
+            <div id="slide-4" class="slide-content slide-transition hidden flex-col justify-center h-full max-w-4xl mx-auto">
+                <div class="text-center mb-4">
+                    <span class="bg-blue-100 text-blue-800 font-bold text-xs px-3 py-1 rounded-full uppercase">Vocabulario Importante</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#244b5a] mt-1">Palabras Clave de la Lección</h2>
+                    <p class="text-xs sm:text-sm text-gray-600 mt-1">Haz clic sobre cada palabra clave para revelar su significado educativo de forma interactiva.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
+                    <!-- Palabra 1 -->
+                    <div onclick="showKeyword(1)" class="cursor-pointer bg-white p-5 rounded-2xl border-t-4 border-[#db6015] shadow-sm hover:shadow-md transition-all text-center relative overflow-hidden group">
+                        <div class="text-3xl mb-2">🌍</div>
+                        <h3 class="font-bold text-base text-[#244b5a] group-hover:text-[#db6015]">Cosmovisión</h3>
+                        <div id="keyword-desc-1" class="text-xs text-gray-500 mt-2 transition-all">
+                            <em>(Haz clic para ver el significado)</em>
+                        </div>
+                    </div>
+
+                    <!-- Palabra 2 -->
+                    <div onclick="showKeyword(2)" class="cursor-pointer bg-white p-5 rounded-2xl border-t-4 border-[#f7be00] shadow-sm hover:shadow-md transition-all text-center relative overflow-hidden group">
+                        <div class="text-3xl mb-2">🤝</div>
+                        <h3 class="font-bold text-base text-[#244b5a] group-hover:text-[#db6015]">Interculturalidad</h3>
+                        <div id="keyword-desc-2" class="text-xs text-gray-500 mt-2 transition-all">
+                            <em>(Haz clic para ver el significado)</em>
+                        </div>
+                    </div>
+
+                    <!-- Palabra 3 -->
+                    <div onclick="showKeyword(3)" class="cursor-pointer bg-white p-5 rounded-2xl border-t-4 border-[#993921] shadow-sm hover:shadow-md transition-all text-center relative overflow-hidden group">
+                        <div class="text-3xl mb-2">🎨</div>
+                        <h3 class="font-bold text-base text-[#244b5a] group-hover:text-[#db6015]">Identidad</h3>
+                        <div id="keyword-desc-3" class="text-xs text-gray-500 mt-2 transition-all">
+                            <em>(Haz clic para ver el significado)</em>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenedor dinámico de definición -->
+                <div id="keyword-display" class="mt-4 p-4 bg-orange-50 border border-[#f7be00] rounded-xl text-center text-sm text-[#244b5a] font-medium min-h-[50px] flex items-center justify-center">
+                    Selecciona uno de los términos de arriba para estudiar su definición pedagógica interactiva.
+                </div>
+            </div>
+
+            <!-- ================= DIAPOSITIVA 5: CONTENIDO PRINCIPAL ================= -->
+            <div id="slide-5" class="slide-content slide-transition hidden flex-col justify-center h-full max-w-4xl mx-auto">
+                <div class="text-center mb-3">
+                    <span class="bg-[#db6015] text-white font-bold text-xs px-3 py-1 rounded-full uppercase">Contenido Principal</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#244b5a] mt-1">Los Cuatro Pueblos de Nuestra Patria</h2>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <!-- Ficha Maya -->
+                    <div class="bg-white p-3 rounded-xl border border-gray-200 text-center shadow-sm">
+                        <span class="text-3xl block mb-1">🌽</span>
+                        <h4 class="font-bold text-[#db6015] text-sm">El Pueblo Maya</h4>
+                        <p class="text-[11px] text-gray-600 mt-1 leading-relaxed">Habitantes milenarios. Poseedores del calendario, arte de tejidos, y su cosmovisión de respeto a la Madre Tierra.</p>
+                    </div>
+
+                    <!-- Ficha Xinka -->
+                    <div class="bg-white p-3 rounded-xl border border-gray-200 text-center shadow-sm">
+                        <span class="text-3xl block mb-1">🏺</span>
+                        <h4 class="font-bold text-[#f7be00] text-sm">El Pueblo Xinka</h4>
+                        <p class="text-[11px] text-gray-600 mt-1 leading-relaxed">Ubicados principalmente en Santa Rosa y Jalapa. Conservan tradiciones orales, agricultura y ritos espirituales únicos.</p>
+                    </div>
+
+                    <!-- Ficha Garífuna -->
+                    <div class="bg-white p-3 rounded-xl border border-gray-200 text-center shadow-sm">
+                        <span class="text-3xl block mb-1">🥁</span>
+                        <h4 class="font-bold text-[#993921] text-sm">El Pueblo Garífuna</h4>
+                        <p class="text-[11px] text-gray-600 mt-1 leading-relaxed">Con herencia africana y caribeña. Destacan por su música con tambores, caracolas y su exquisita gastronomía.</p>
+                    </div>
+
+                    <!-- Ficha Ladina -->
+                    <div class="bg-white p-3 rounded-xl border border-gray-200 text-center shadow-sm">
+                        <span class="text-3xl block mb-1">🗺️</span>
+                        <h4 class="font-bold text-[#244b5a] text-sm">Pueblo Ladino</h4>
+                        <p class="text-[11px] text-gray-600 mt-1 leading-relaxed">Surgido del mestizaje de culturas española y nativas. Tienen presencia en toda la república y hablan español.</p>
+                    </div>
+                </div>
+                <div class="mt-4 text-center">
+                    <p class="text-xs text-gray-500 italic bg-white inline-block px-4 py-1.5 rounded-full shadow-sm">
+                        ✨ ¡Guatemala es un país multiétnico, pluricultural y multilingüe!
+                    </p>
+                </div>
+            </div>
+
+            <!-- ================= DIAPOSITIVA 6: EXPLORACIÓN VISUAL ================= -->
+            <div id="slide-6" class="slide-content slide-transition hidden flex-col justify-center h-full max-w-4xl mx-auto">
+                <div class="text-center mb-3">
+                    <span class="bg-amber-100 text-amber-800 font-bold text-xs px-3 py-1 rounded-full uppercase">Exploración Interactiva</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#244b5a]">Mapa Cultural de Guatemala</h2>
+                    <p class="text-xs sm:text-sm text-gray-600">¡Haz clic en las regiones interactivas de nuestro país para explorar sus secretos!</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                    <!-- "Mapa" interactivo simulado usando botones y un diseño visual precioso -->
+                    <div class="md:col-span-7 bg-white p-4 rounded-2xl border-2 border-[#f7be00] shadow-sm relative min-h-[220px] flex flex-col justify-around">
+                        <div class="absolute inset-0 opacity-10 flex items-center justify-center">
+                            <i class="fa-solid fa-map-marked-alt text-9xl"></i>
+                        </div>
+                        <div class="relative z-10 flex flex-col gap-2.5">
+                            <button onclick="exploreRegion('norte')" class="w-full text-left p-2.5 bg-[#f0f8ff] hover:bg-orange-100 text-[#244b5a] font-bold rounded-xl border-l-4 border-[#db6015] flex justify-between items-center transition-all text-xs sm:text-sm">
+                                <span>🟢 Región Norte y Occidente (Altiplano)</span>
+                                <span class="text-xs bg-white px-2 py-0.5 rounded shadow text-gray-500">Haz clic 🔎</span>
+                            </button>
+                            <button onclick="exploreRegion('oriente')" class="w-full text-left p-2.5 bg-[#f0f8ff] hover:bg-orange-100 text-[#244b5a] font-bold rounded-xl border-l-4 border-[#f7be00] flex justify-between items-center transition-all text-xs sm:text-sm">
+                                <span>🟡 Región Sur-Oriente (Santa Rosa / Jutiapa)</span>
+                                <span class="text-xs bg-white px-2 py-0.5 rounded shadow text-gray-500">Haz clic 🔎</span>
+                            </button>
+                            <button onclick="exploreRegion('caribe')" class="w-full text-left p-2.5 bg-[#f0f8ff] hover:bg-orange-100 text-[#244b5a] font-bold rounded-xl border-l-4 border-[#993921] flex justify-between items-center transition-all text-xs sm:text-sm">
+                                <span>🔵 Costa del Caribe (Izabal - Livingston)</span>
+                                <span class="text-xs bg-white px-2 py-0.5 rounded shadow text-gray-500">Haz clic 🔎</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel de información revelada -->
+                    <div class="md:col-span-5 bg-[#244b5a] text-white p-5 rounded-2xl shadow-md min-h-[220px] flex flex-col justify-center">
+                        <div id="region-info-default" class="text-center">
+                            <span class="text-4xl block mb-2">🗺️</span>
+                            <h4 class="font-bold text-[#f7be00] text-sm sm:text-base">Centro de Descubrimientos</h4>
+                            <p class="text-xs text-gray-300 mt-2 leading-relaxed">Haz clic en cualquier región del mapa interactivo de la izquierda para ver su historia, clima y herencia cultural ancestral.</p>
+                        </div>
+                        <div id="region-info-content" class="hidden">
+                            <h4 id="region-title" class="font-extrabold text-[#f7be00] text-base mb-1">Título de la Región</h4>
+                            <p id="region-desc" class="text-xs sm:text-sm text-gray-100 leading-relaxed">Información detallada sobre esta región y su cultura originaria.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= DIAPOSITIVA 7: ACTIVIDAD DE COMPRENSIÓN ================= -->
+            <div id="slide-7" class="slide-content slide-transition hidden flex-col justify-center h-full max-w-3xl mx-auto">
+                <div class="text-center mb-3">
+                    <span class="bg-orange-100 text-[#db6015] font-bold text-xs px-3 py-1 rounded-full uppercase">Actividad de Comprensión</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#244b5a] mt-1">¿Quién es Quién?</h2>
+                    <p class="text-xs text-gray-600">¡Selecciona un concepto de la izquierda y combínalo con la respuesta correcta a la derecha haciendo clic!</p>
+                </div>
+
+                <!-- Actividad de emparejar interactiva (Perfecta para Tabletas sin Drag and Drop) -->
+                <div class="grid grid-cols-2 gap-4 my-2">
+                    <!-- Columna de Conceptos -->
+                    <div class="space-y-2">
+                        <div class="text-xs font-bold text-[#244b5a] uppercase tracking-wider">Concepto</div>
+                        <button id="match-opt-1" onclick="selectMatchLeft(1)" class="w-full text-left p-3 bg-white hover:bg-orange-50 border-2 border-transparent text-[#244b5a] rounded-xl shadow-sm transition-all text-xs font-bold flex justify-between items-center">
+                            <span>🥁 Garífuna</span>
+                        </button>
+                        <button id="match-opt-2" onclick="selectMatchLeft(2)" class="w-full text-left p-3 bg-white hover:bg-orange-50 border-2 border-transparent text-[#244b5a] rounded-xl shadow-sm transition-all text-xs font-bold flex justify-between items-center">
+                            <span>🌽 Maya</span>
+                        </button>
+                        <button id="match-opt-3" onclick="selectMatchLeft(3)" class="w-full text-left p-3 bg-white hover:bg-orange-50 border-2 border-transparent text-[#244b5a] rounded-xl shadow-sm transition-all text-xs font-bold flex justify-between items-center">
+                            <span>🏺 Xinka</span>
+                        </button>
+                    </div>
+
+                    <!-- Columna de Características -->
+                    <div class="space-y-2">
+                        <div class="text-xs font-bold text-[#244b5a] uppercase tracking-wider">Característica</div>
+                        <button id="match-ans-B" onclick="selectMatchRight('B')" class="w-full text-left p-3 bg-white hover:bg-amber-50 border-2 border-transparent text-gray-700 rounded-xl shadow-sm transition-all text-xs font-medium min-h-[50px] flex items-center">
+                            <span>Su cosmovisión valora profundamente el cultivo del maíz y la Madre Tierra.</span>
+                        </button>
+                        <button id="match-ans-A" onclick="selectMatchRight('A')" class="w-full text-left p-3 bg-white hover:bg-amber-50 border-2 border-transparent text-gray-700 rounded-xl shadow-sm transition-all text-xs font-medium min-h-[50px] flex items-center">
+                            <span>Famosos por sus ritmos de tambor y gastronomía de coco e Izabal.</span>
+                        </button>
+                        <button id="match-ans-C" onclick="selectMatchRight('C')" class="w-full text-left p-3 bg-white hover:bg-amber-50 border-2 border-transparent text-gray-700 rounded-xl shadow-sm transition-all text-xs font-medium min-h-[50px] flex items-center">
+                            <span>Grupo no maya que habita el sur-oriente de Guatemala.</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Caja de retroalimentación en tiempo real -->
+                <div id="match-feedback" class="p-3 bg-white border border-gray-200 rounded-xl text-center text-xs font-semibold text-gray-600 flex items-center justify-center gap-2 min-h-[44px]">
+                    👉 Selecciona una cultura en la izquierda para comenzar el emparejamiento.
+                </div>
+            </div>
+
+            <!-- ================= DIAPOSITIVA 8: JUEGO EDUCATIVO ================= -->
+            <div id="slide-8" class="slide-content slide-transition hidden flex-col justify-center h-full max-w-3xl mx-auto">
+                <div class="text-center mb-3">
+                    <span class="bg-[#f7be00] text-[#244b5a] font-bold text-xs px-3 py-1 rounded-full uppercase">Minijuego de Clasificación</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#244b5a] mt-1">El Escudo del Saber</h2>
+                    <p class="text-xs sm:text-sm text-gray-600">¿Cuáles de estas afirmaciones demuestran <strong>respeto</strong> por la diversidad cultural de nuestra nación? Haz clic en la correcta.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-2">
+                    <!-- Opción Incorrecta 1 -->
+                    <button onclick="checkGameOption(1, false)" class="game-btn w-full p-4 bg-white border-2 border-gray-200 hover:border-[#993921] rounded-xl text-left text-xs sm:text-sm font-semibold text-gray-700 flex gap-3 items-center transition-all">
+                        <span class="bg-red-100 text-red-600 w-7 h-7 rounded-full flex items-center justify-center font-bold">A</span>
+                        <span>Pensar que un idioma es más importante que otros de Guatemala.</span>
+                    </button>
+                    
+                    <!-- Opción Correcta -->
+                    <button onclick="checkGameOption(2, true)" class="game-btn w-full p-4 bg-white border-2 border-gray-200 hover:border-[#db6015] rounded-xl text-left text-xs sm:text-sm font-semibold text-gray-700 flex gap-3 items-center transition-all">
+                        <span class="bg-emerald-100 text-emerald-600 w-7 h-7 rounded-full flex items-center justify-center font-bold">B</span>
+                        <span>Aprender palabras de un idioma originario y respetar su cosmovisión.</span>
+                    </button>
+
+                    <!-- Opción Incorrecta 2 -->
+                    <button onclick="checkGameOption(3, false)" class="game-btn w-full p-4 bg-white border-2 border-gray-200 hover:border-[#993921] rounded-xl text-left text-xs sm:text-sm font-semibold text-gray-700 flex gap-3 items-center transition-all">
+                        <span class="bg-red-100 text-red-600 w-7 h-7 rounded-full flex items-center justify-center font-bold">C</span>
+                        <span>Reírse del vestuario tradicional (güipil) o de las costumbres de otros.</span>
+                    </button>
+
+                    <!-- Opción Incorrecta 3 -->
+                    <button onclick="checkGameOption(4, false)" class="game-btn w-full p-4 bg-white border-2 border-gray-200 hover:border-[#993921] rounded-xl text-left text-xs sm:text-sm font-semibold text-gray-700 flex gap-3 items-center transition-all">
+                        <span class="bg-red-100 text-red-600 w-7 h-7 rounded-full flex items-center justify-center font-bold">D</span>
+                        <span>Ignorar las celebraciones de otras culturas y no participar en ellas.</span>
+                    </button>
+                </div>
+
+                <!-- Retroalimentación interactiva con botón reintentar -->
+                <div id="game-feedback" class="hidden p-3 rounded-xl text-center text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-2">
+                    <span id="game-feedback-text">Texto de retroalimentación...</span>
+                    <button id="game-retry-btn" onclick="resetGame()" class="hidden bg-[#f7be00] text-[#244b5a] px-3 py-1 rounded-lg text-xs font-bold hover:scale-105 transition-transform"><i class="fa-solid fa-rotate-right mr-1"></i> Intentar de nuevo</button>
+                </div>
+            </div>
+
+            <!-- ================= DIAPOSITIVA 9: APLICACIÓN PRÁCTICA ================= -->
+            <div id="slide-9" class="slide-content slide-transition hidden flex-col justify-center h-full max-w-3xl mx-auto">
+                <div class="text-center mb-3">
+                    <span class="bg-[#244b5a] text-white font-bold text-xs px-3 py-1 rounded-full uppercase">Caso Práctico</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#244b5a] mt-1">El Dilema en la Escuela Escolaris</h2>
+                    <p class="text-xs sm:text-sm text-gray-600">¿Cómo actuarías tú en esta situación real para demostrar liderazgo ciudadano?</p>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col sm:flex-row gap-4 items-center">
+                    <div class="text-4xl sm:text-5xl">🎒</div>
+                    <div>
+                        <h4 class="font-bold text-[#db6015] text-sm">El festival de alimentos en 5° primaria</h4>
+                        <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                            Tu compañero Carlos lleva "Tapado" (una sopa tradicional de coco y mariscos del pueblo Garífuna). Algunos estudiantes del grupo dicen que tiene un olor diferente y hacen burlas de Carlos. ¿Qué sería lo más ciudadano y empático que podrías hacer?
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                    <button onclick="selectCaseAction(1)" class="p-3 bg-red-50 border-2 border-red-200 text-red-900 rounded-xl text-left text-xs font-bold hover:bg-red-100 transition-all">
+                        ❌ Opción A: No decir nada para evitar tener problemas con el resto de mis amigos de clase.
+                    </button>
+                    <button onclick="selectCaseAction(2)" class="p-3 bg-emerald-50 border-2 border-emerald-200 text-emerald-900 rounded-xl text-left text-xs font-bold hover:bg-emerald-100 transition-all">
+                        ✅ Opción B: Defender el respeto, invitar a probar la comida y celebrar la diversidad de nuestra gastronomía.
+                    </button>
+                </div>
+
+                <div id="case-feedback" class="hidden mt-3 p-3 bg-white border rounded-xl text-xs sm:text-sm text-center"></div>
+            </div>
+
+            <!-- ================= DIAPOSITIVA 10: REPASO FINAL ================= -->
+            <div id="slide-10" class="slide-content slide-transition hidden flex-col justify-center h-full max-w-3xl mx-auto">
+                <div class="text-center mb-4">
+                    <span class="bg-[#993921] text-white font-bold text-xs px-3 py-1 rounded-full uppercase">Evaluación de Progreso</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#244b5a] mt-1">Repaso Final</h2>
+                    <p class="text-xs sm:text-sm text-gray-600">Demuestra tus conocimientos en este reto de preguntas interactivas.</p>
+                </div>
+
+                <!-- Mini cuestionario -->
+                <div class="bg-white p-5 rounded-2xl shadow-md border border-gray-100">
+                    <div class="flex justify-between items-center mb-3 border-b pb-2">
+                        <span id="quiz-question-num" class="text-xs font-bold text-[#db6015] uppercase">Pregunta 1 de 3</span>
+                        <span id="quiz-score" class="text-xs font-bold text-emerald-600">Puntos: 0</span>
+                    </div>
+
+                    <h4 id="quiz-question-text" class="font-bold text-[#244b5a] text-sm sm:text-base mb-4">¿Cuál es el pueblo originario famoso por su herencia africana y ritmos de tambor tradicionales en Izabal?</h4>
+
+                    <div id="quiz-options-container" class="space-y-2">
+                        <!-- Las opciones se generarán dinámicamente con JavaScript -->
+                    </div>
+
+                    <!-- Retroalimentación específica de la pregunta -->
+                    <div id="quiz-feedback" class="hidden mt-4 p-3 rounded-xl text-xs sm:text-sm font-bold text-center"></div>
+                </div>
+            </div>
+
+            <!-- ================= DIAPOSITIVA 11: METACOGNICIÓN ================= -->
+            <div id="slide-11" class="slide-content slide-transition hidden flex-col justify-center h-full max-w-3xl mx-auto">
+                <div class="text-center mb-4">
+                    <span class="bg-blue-100 text-blue-800 font-bold text-xs px-3 py-1 rounded-full uppercase">Autoevaluación</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#244b5a]">Mi Diario del Saber</h2>
+                    <p class="text-xs sm:text-sm text-gray-600 mt-1">Haz clic en cada foco de pensamiento para reflexionar sobre tus aprendizajes el día de hoy.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Tarjeta Metacognición 1 -->
+                    <div onclick="showMetacognition(1)" class="cursor-pointer bg-white p-5 rounded-2xl shadow-sm hover:shadow-md border border-gray-100 text-center transition-all group">
+                        <span class="text-3xl block mb-2 group-hover:scale-110 transition-transform">🧠</span>
+                        <h4 class="font-bold text-[#244b5a] text-sm">¿Qué aprendí hoy?</h4>
+                        <p id="meta-desc-1" class="text-[11px] text-gray-500 mt-2">Haz clic para descubrir tu meta de pensamiento.</p>
+                    </div>
+
+                    <!-- Tarjeta Metacognición 2 -->
+                    <div onclick="showMetacognition(2)" class="cursor-pointer bg-white p-5 rounded-2xl shadow-sm hover:shadow-md border border-gray-100 text-center transition-all group">
+                        <span class="text-3xl block mb-2 group-hover:scale-110 transition-transform">💡</span>
+                        <h4 class="font-bold text-[#244b5a] text-sm">¿Cómo lo aprendí?</h4>
+                        <p id="meta-desc-2" class="text-[11px] text-gray-500 mt-2">Haz clic para descubrir cómo se construye tu conocimiento.</p>
+                    </div>
+
+                    <!-- Tarjeta Metacognición 3 -->
+                    <div onclick="showMetacognition(3)" class="cursor-pointer bg-white p-5 rounded-2xl shadow-sm hover:shadow-md border border-gray-100 text-center transition-all group">
+                        <span class="text-3xl block mb-2 group-hover:scale-110 transition-transform">🌟</span>
+                        <h4 class="font-bold text-[#244b5a] text-sm">¿Para qué me sirve?</h4>
+                        <p id="meta-desc-3" class="text-[11px] text-gray-500 mt-2">Haz clic para ver la importancia social de lo aprendido.</p>
+                    </div>
+                </div>
+
+                <div id="meta-display" class="mt-4 p-3 bg-amber-50 border border-[#f7be00] text-center text-xs sm:text-sm text-[#244b5a] rounded-xl font-medium min-h-[48px] flex items-center justify-center">
+                    💡 ¡Hacerte preguntas a ti mismo te convierte en el creador de tu propio conocimiento!
+                </div>
+            </div>
+
+            <!-- ================= DIAPOSITIVA 12: CIERRE Y RECONOCIMIENTO ================= -->
+            <div id="slide-12" class="slide-content slide-transition hidden flex-col justify-center items-center h-full max-w-2xl mx-auto text-center">
+                <!-- Sello de éxito / Certificación Escolaris -->
+                <div class="relative mb-4">
+                    <span class="text-7xl block pulse-btn">🏆</span>
+                    <span class="absolute -bottom-2 -right-2 text-2xl">🇬🇹</span>
+                </div>
+                
+                <h2 class="text-3xl font-extrabold text-[#244b5a]">¡Felicidades, Guardián de la Patria!</h2>
+                <p class="text-gray-600 mt-2 text-sm max-w-md leading-relaxed">
+                    Has terminado con éxito la Lección 12 sobre los <strong>Pueblos Originarios de Guatemala</strong>. Ahora comprendes el gran valor de vivir en un país multicultural y unido.
+                </p>
+
+                <!-- Tarjeta de Sello Escolaris de Calidad -->
+                <div class="mt-6 bg-white p-4 rounded-2xl border-2 border-[#f7be00] inline-flex items-center gap-3 shadow-md">
+                    <span class="text-2xl">🎖️</span>
+                    <div class="text-left">
+                        <h5 class="font-bold text-xs sm:text-sm text-[#244b5a]">Sello de Logro Académico</h5>
+                        <p class="text-[11px] text-[#db6015] font-bold">Liderazgo Ciudadano • Colegio Escolaris</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-3">
+                    <button onclick="restartCourse()" class="px-4 py-2 bg-[#db6015] hover:bg-opacity-90 text-white rounded-xl text-xs font-bold transition-all"><i class="fa-solid fa-arrow-rotate-left mr-1"></i> Volver a empezar</button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Botones de Navegación Lateral (Solo Flechas Grandes, se ocultan/muestran por límites) -->
+        <footer class="bg-white px-6 py-4 flex justify-between items-center border-t border-gray-100">
+            <!-- Botón Izquierdo (Página Anterior) -->
+            <button id="prevBtn" onclick="prevSlide()" class="w-12 h-12 bg-[#244b5a] hover:bg-[#db6015] text-white rounded-full flex items-center justify-center transition-all disabled:opacity-30 shadow" aria-label="Diapositiva Anterior">
+                <i class="fa-solid fa-arrow-left text-xl"></i>
+            </button>
+            
+            <div class="text-center text-xs text-gray-400 font-medium">
+                © Colegio Escolaris - Educación para un Futuro Unido.
+            </div>
+
+            <!-- Botón Derecho (Página Siguiente) -->
+            <button id="nextBtn" onclick="nextSlide()" class="w-12 h-12 bg-[#244b5a] hover:bg-[#db6015] text-white rounded-full flex items-center justify-center transition-all disabled:opacity-30 shadow" aria-label="Diapositiva Siguiente">
+                <i class="fa-solid fa-arrow-right text-xl"></i>
+            </button>
+        </footer>
+
+    </div>
+
+    <script>
+        // Configuración y variables de estado generales
+        let currentSlide = 1;
+        const totalSlides = 12;
+
+        // Base de datos del Quiz de Repaso Final
+        const quizQuestions = [
+            {
+                question: "¿Cuál es el pueblo originario famoso por su herencia africana y ritmos de tambor tradicionales en Izabal?",
+                options: [
+                    { text: "Pueblo Maya", correct: false },
+                    { text: "Pueblo Garífuna", correct: true },
+                    { text: "Pueblo Xinka", correct: false },
+                    { text: "Pueblo Ladino", correct: false }
+                ],
+                explanation: "¡Correcto! El pueblo Garífuna conserva sus raíces afrodescendientes y alegres ritmos en Livingston, Izabal."
+            },
+            {
+                question: "¿Qué término define la convivencia pacífica, con respeto e intercambio, entre diferentes culturas?",
+                options: [
+                    { text: "Multiculturalidad", correct: false },
+                    { text: "Interculturalidad", correct: true },
+                    { text: "Cosmovisión", correct: false },
+                    { text: "Colonización", correct: false }
+                ],
+                explanation: "¡Muy bien! La interculturalidad implica no solo vivir juntos, sino relacionarse y aprender con respeto mutuo."
+            },
+            {
+                question: "¿En qué departamento de Guatemala tiene una fuerte presencia el Pueblo Xinka?",
+                options: [
+                    { text: "Petén", correct: false },
+                    { text: "Huehuetenango", correct: false },
+                    { text: "Santa Rosa", correct: true },
+                    { text: "Sololá", correct: false }
+                ],
+                explanation: "¡Excelente! El pueblo ancestral Xinka se localiza principalmente en el sur-oriente del país (Santa Rosa)."
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+
+        // Estado del juego de relacionar cultura con característica
+        let selectedMatchLeftId = null;
+
+        // Inicializar el sistema en carga
+        window.onload = function() {
+            updateSlideView();
+            loadQuizQuestion();
+        }
+
+        // Navegación de Diapositivas
+        function updateSlideView() {
+            // Ocultar todas las diapositivas
+            for (let i = 1; i <= totalSlides; i++) {
+                const el = document.getElementById(`slide-${i}`);
+                if (el) el.classList.add('hidden');
+            }
+            // Mostrar la diapositiva actual
+            const currentEl = document.getElementById(`slide-${currentSlide}`);
+            if (currentEl) currentEl.classList.remove('hidden');
+
+            // Actualizar barra de progreso e indicador
+            const percentage = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+            document.getElementById('slideIndicator').textContent = `Pág. ${currentSlide}/${totalSlides}`;
+
+            // Control de visibilidad de botones direccionales
+            document.getElementById('prevBtn').disabled = (currentSlide === 1);
+            document.getElementById('nextBtn').disabled = (currentSlide === totalSlides);
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlideView();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlideView();
+            }
+        }
+
+        function restartCourse() {
+            currentSlide = 1;
+            currentQuizIndex = 0;
+            quizScore = 0;
+            selectedMatchLeftId = null;
+            resetWarmups();
+            resetKeywords();
+            resetGame();
+            loadQuizQuestion();
+            updateSlideView();
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 3: CONOCIMIENTOS PREVIOS =================
+        function toggleWarmUp(index) {
+            const ans = document.getElementById(`warmup-ans-${index}`);
+            const icon = document.getElementById(`warmup-icon-${index}`);
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                icon.className = "fa-solid fa-chevron-up text-sm text-[#db6015]";
+            } else {
+                ans.classList.add('hidden');
+                icon.className = "fa-solid fa-chevron-down text-sm";
+            }
+        }
+
+        function resetWarmups() {
+            for (let i = 1; i <= 2; i++) {
+                const ans = document.getElementById(`warmup-ans-${i}`);
+                const icon = document.getElementById(`warmup-icon-${i}`);
+                if (ans) ans.classList.add('hidden');
+                if (icon) icon.className = "fa-solid fa-chevron-down text-sm";
+            }
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 4: PALABRAS CLAVE =================
+        const keywordsData = {
+            1: "Cosmovisión: Es la forma en que un pueblo ve, entiende e interpreta el mundo, la naturaleza y el universo a su alrededor.",
+            2: "Interculturalidad: Es la convivencia armoniosa donde diferentes culturas se respetan, dialogan y aprenden unas de otras.",
+            3: "Identidad: El conjunto de costumbres, lengua, comida e historia que nos hacen sentir parte de una cultura o país."
+        };
+
+        function showKeyword(id) {
+            const display = document.getElementById('keyword-display');
+            display.innerHTML = `<i class="fa-solid fa-lightbulb text-[#f7be00] text-lg mr-2 animate-bounce"></i> <strong>${keywordsData[id]}</strong>`;
+            display.className = "mt-4 p-4 bg-orange-100 border-2 border-[#db6015] rounded-xl text-center text-sm text-[#244b5a] font-medium min-h-[50px] flex items-center justify-center transition-all duration-300 scale-102";
+        }
+
+        function resetKeywords() {
+            const display = document.getElementById('keyword-display');
+            if (display) {
+                display.textContent = "Selecciona uno de los términos de arriba para estudiar su definición de forma interactiva.";
+                display.className = "mt-4 p-4 bg-orange-50 border border-[#f7be00] rounded-xl text-center text-sm text-[#244b5a] font-medium min-h-[50px] flex items-center justify-center";
+            }
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 6: MAPA EXPLORACIÓN =================
+        const regionDetails = {
+            norte: {
+                title: "🌲 El Corazón Maya (Norte y Altiplano)",
+                desc: "Aquí floreció y continúa viva la grandiosa Civilización Maya. El altiplano está lleno de espectaculares montañas verdes, coloridos trajes tejidos a mano (huipiles) y se hablan más de 20 idiomas mayas distintos."
+            },
+            oriente: {
+                title: "🏺 El Misterio Ancestral (Xinka - Jalapa/Jutiapa)",
+                desc: "Es el hogar histórico del Pueblo Xinka. Con un clima cálido y fértil, este pueblo destaca por sus hermosas artesanías de barro y su profunda cosmovisión basada en pedir permiso a la tierra antes de sembrar."
+            },
+            caribe: {
+                title: "🌊 El Sabor del Mar Caribe (Izabal)",
+                desc: "Hogar del dinámico Pueblo Garífuna. Sus alegres canciones al son del tambor, su lengua de origen arahuaco y platos deliciosos como el 'rice and beans' (arroz con coco) representan una de las herencias más ricas de nuestro país."
+            }
+        };
+
+        function exploreRegion(regionKey) {
+            document.getElementById('region-info-default').classList.add('hidden');
+            const content = document.getElementById('region-info-content');
+            content.classList.remove('hidden');
+            
+            document.getElementById('region-title').textContent = regionDetails[regionKey].title;
+            document.getElementById('region-desc').textContent = regionDetails[regionKey].desc;
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 7: COMPRENSIÓN (MATCHING) =================
+        const validMatches = {
+            1: "A", // Garifuna -> Livingston
+            2: "B", // Maya -> Cultivo Maiz
+            3: "C"  // Xinka -> No maya sur oriente
+        };
+
+        function selectMatchLeft(id) {
+            // Reset de estilos previos
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById(`match-opt-${i}`).className = "w-full text-left p-3 bg-white hover:bg-orange-50 border-2 border-transparent text-[#244b5a] rounded-xl shadow-sm transition-all text-xs font-bold flex justify-between items-center";
+            }
+            selectedMatchLeftId = id;
+            document.getElementById(`match-opt-${id}`).className = "w-full text-left p-3 bg-white border-2 border-[#db6015] text-[#db6015] rounded-xl shadow-md transition-all text-xs font-extrabold flex justify-between items-center scale-102";
+            
+            const feedback = document.getElementById('match-feedback');
+            feedback.innerHTML = "🎯 ¡Ahora selecciona su característica correspondiente a la derecha!";
+            feedback.className = "p-3 bg-yellow-50 border border-yellow-300 rounded-xl text-center text-xs font-semibold text-yellow-800 flex items-center justify-center gap-2 min-h-[44px]";
+        }
+
+        function selectMatchRight(code) {
+            const feedback = document.getElementById('match-feedback');
+            if (selectedMatchLeftId === null) {
+                feedback.innerHTML = "⚠️ ¡Elige primero un concepto de la columna izquierda!";
+                feedback.className = "p-3 bg-red-50 border border-red-300 rounded-xl text-center text-xs font-semibold text-red-700 flex items-center justify-center gap-2 min-h-[44px]";
+                return;
+            }
+
+            if (validMatches[selectedMatchLeftId] === code) {
+                // Éxito en la conexión
+                feedback.innerHTML = "✅ ¡Excelente! Has emparejado correctamente la cultura con su característica.";
+                feedback.className = "p-3 bg-emerald-100 border border-emerald-300 rounded-xl text-center text-xs font-semibold text-emerald-800 flex items-center justify-center gap-2 min-h-[44px]";
+                
+                // Marcar como completado visualmente
+                document.getElementById(`match-opt-${selectedMatchLeftId}`).className = "w-full text-left p-3 bg-emerald-50 border-2 border-emerald-500 text-emerald-700 rounded-xl shadow-sm transition-all text-xs font-bold flex justify-between items-center opacity-80 pointer-events-none";
+                document.getElementById(`match-ans-${code}`).className = "w-full text-left p-3 bg-emerald-50 border-2 border-emerald-500 text-emerald-700 rounded-xl shadow-sm transition-all text-xs font-medium min-h-[50px] flex items-center opacity-80 pointer-events-none";
+                
+                selectedMatchLeftId = null;
+            } else {
+                // Error
+                feedback.innerHTML = "❌ ¡Inténtalo de nuevo! Esa combinación no es del todo correcta.";
+                feedback.className = "p-3 bg-red-50 border border-red-300 rounded-xl text-center text-xs font-semibold text-red-700 flex items-center justify-center gap-2 min-h-[44px]";
+            }
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 8: JUEGO EDUCATIVO =================
+        function checkGameOption(id, isCorrect) {
+            const feedback = document.getElementById('game-feedback');
+            const retryBtn = document.getElementById('game-retry-btn');
+            feedback.classList.remove('hidden');
+
+            if (isCorrect) {
+                feedback.className = "p-3 bg-emerald-100 border-2 border-emerald-500 rounded-xl text-center text-xs sm:text-sm font-bold text-emerald-800 flex flex-col sm:flex-row items-center justify-center gap-2";
+                document.getElementById('game-feedback-text').innerHTML = "🌟 ¡Soberbio! Escuchar activamente, aprender palabras y respetar la cosmovisión nos convierte en verdaderos ciudadanos inclusivos.";
+                retryBtn.classList.add('hidden');
+            } else {
+                feedback.className = "p-3 bg-red-100 border-2 border-red-500 rounded-xl text-center text-xs sm:text-sm font-bold text-red-800 flex flex-col sm:flex-row items-center justify-center gap-2";
+                document.getElementById('game-feedback-text').innerHTML = "❌ ¡Esa opción promueve la exclusión! En Escolaris impulsamos la empatía.";
+                retryBtn.classList.remove('hidden');
+            }
+        }
+
+        function resetGame() {
+            const feedback = document.getElementById('game-feedback');
+            if (feedback) feedback.classList.add('hidden');
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 9: CASO PRÁCTICO =================
+        function selectCaseAction(id) {
+            const feedback = document.getElementById('case-feedback');
+            feedback.classList.remove('hidden');
+            if (id === 1) {
+                feedback.className = "mt-3 p-3 bg-red-50 border-2 border-red-200 text-red-900 rounded-xl text-xs text-center leading-relaxed";
+                feedback.innerHTML = "<strong>Pensamiento Crítico:</strong> El silencio no ayuda a resolver la discriminación. Ser ciudadano activo significa expresarte con respeto para defender la igualdad. ¡Intenta de nuevo!";
+            } else {
+                feedback.className = "mt-3 p-3 bg-emerald-50 border-2 border-emerald-200 text-emerald-900 rounded-xl text-xs text-center leading-relaxed";
+                feedback.innerHTML = "<strong>🏆 ¡Formidable!</strong> Tu respuesta refleja verdadero liderazgo democrático. Invitar a probar nuevos platillos fomenta la unión, el respeto por las raíces pluriculturales y disminuye los prejuicios en tu escuela.";
+            }
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 10: REPASO FINAL =================
+        function loadQuizQuestion() {
+            const q = quizQuestions[currentQuizIndex];
+            document.getElementById('quiz-question-num').textContent = `Pregunta ${currentQuizIndex + 1} de 3`;
+            document.getElementById('quiz-question-text').textContent = q.question;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+
+            const container = document.getElementById('quiz-options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-option-btn w-full text-left p-3.5 bg-[#f0f8ff] hover:bg-orange-50 border-2 border-transparent text-[#244b5a] font-semibold text-xs rounded-xl shadow-sm transition-all flex justify-between items-center";
+                btn.innerHTML = `<span>${idx + 1}. ${opt.text}</span> <i class="fa-regular fa-circle text-gray-400"></i>`;
+                btn.onclick = () => selectQuizOption(btn, opt.correct, q.explanation);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectQuizOption(btn, isCorrect, explanation) {
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.remove('hidden');
+
+            // Deshabilitar todas las opciones temporalmente
+            const allBtns = document.querySelectorAll('.quiz-option-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            if (isCorrect) {
+                quizScore += 10;
+                document.getElementById('quiz-score').textContent = `Puntos: ${quizScore}`;
+                btn.className = "quiz-option-btn w-full text-left p-3.5 bg-emerald-50 border-2 border-emerald-500 text-emerald-800 font-bold text-xs rounded-xl shadow-sm flex justify-between items-center";
+                btn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600";
+                
+                feedback.className = "mt-4 p-3 bg-emerald-100 text-emerald-900 rounded-xl text-xs font-bold text-center";
+                feedback.innerHTML = `🌟 ${explanation}`;
+
+                // Siguiente pregunta o finalización después de una pequeña pausa
+                setTimeout(() => {
+                    if (currentQuizIndex < quizQuestions.length - 1) {
+                        currentQuizIndex++;
+                        loadQuizQuestion();
+                    } else {
+                        // Cuestionario completo
+                        feedback.innerHTML = `🎉 ¡Cuestionario Completado con éxito! Has ganado ${quizScore} puntos de ciudadanía. ¡Continúa a la siguiente diapositiva!`;
+                        feedback.className = "mt-4 p-3 bg-yellow-100 text-[#244b5a] border-2 border-[#f7be00] rounded-xl text-xs font-extrabold text-center";
+                    }
+                }, 3000);
+
+            } else {
+                btn.className = "quiz-option-btn w-full text-left p-3.5 bg-red-50 border-2 border-red-500 text-red-800 font-bold text-xs rounded-xl shadow-sm flex justify-between items-center";
+                btn.querySelector('i').className = "fa-solid fa-circle-xmark text-red-600";
+
+                feedback.className = "mt-4 p-3 bg-red-100 text-red-900 rounded-xl text-xs font-bold text-center flex flex-col items-center gap-2";
+                feedback.innerHTML = `<span>❌ Esa no es la opción adecuada para esta pregunta.</span> <button onclick="retryQuestion()" class="bg-[#db6015] text-white px-3 py-1 rounded-lg text-[10px] font-bold">Intentar otra vez</button>`;
+            }
+        }
+
+        function retryQuestion() {
+            loadQuizQuestion();
+        }
+
+        // ================= INTERACTIVIDAD DIAPOSITIVA 11: METACOGNICIÓN =================
+        const metacognitionAnswers = {
+            1: "Hoy comprendí la historia y el legado de las cuatro grandes culturas que habitan nuestro suelo de Guatemala.",
+            2: "Lo aprendí analizando casos prácticos, relacionando conceptos e interpretando costumbres en el mapa interactivo.",
+            3: "Me sirve para respetar las diferencias culturales de mis compañeros de clase y promover una convivencia unida en mi comunidad escolar."
+        };
+
+        function showMetacognition(id) {
+            document.getElementById(`meta-desc-${id}`).textContent = "✨ ¡Reflexión Activada!";
+            const display = document.getElementById('meta-display');
+            display.innerHTML = `<strong>💡 Respuesta de Pensamiento:</strong> ${metacognitionAnswers[id]}`;
+            display.className = "mt-4 p-4 bg-emerald-50 border-2 border-emerald-500 text-center text-xs sm:text-sm text-emerald-900 rounded-xl font-medium min-h-[48px] flex items-center justify-center transition-all duration-300 scale-102";
+        }
+    </script>
+</body>
+</html>
